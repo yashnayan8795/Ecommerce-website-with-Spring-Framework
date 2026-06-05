@@ -1,4 +1,4 @@
-package com.telusko.ecom_proj;
+package com.ecommerce.ecom_proj;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

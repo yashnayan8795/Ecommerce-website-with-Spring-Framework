@@ -1,0 +1,9 @@
+.git
+.gitignore
+.idea
+target/
+Dockerfile
+docker-compose.yml
+Jenkinsfile
+README.md
+*.log
