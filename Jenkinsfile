@@ -40,6 +40,20 @@ pipeline {
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    // Build the docker image using the multi-stage Dockerfile
+                    // Tag it with the Jenkins build number and 'latest'
+                    if (isUnix()) {
+                        sh 'docker build -t ecom-springboot-app:${BUILD_NUMBER} -t ecom-springboot-app:latest .'
+                    } else {
+                        bat 'docker build -t ecom-springboot-app:%BUILD_NUMBER% -t ecom-springboot-app:latest .'
+                    }
+                }
+            }
+        }
     }
 
     post {

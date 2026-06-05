@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  ecom-app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecom-springboot-app
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    restart: unless-stopped
