@@ -19,17 +19,16 @@ pipeline {
                 script {
                     // Use OS-specific execution for the Maven wrapper
                     if (isUnix()) {
-                        sh 'chmod +x mvnw'
-                        sh './mvnw clean package'
+                        sh 'cd backend/product-service && chmod +x mvnw && ./mvnw clean package'
                     } else {
-                        bat 'mvnw.cmd clean package'
+                        bat 'cd backend\\product-service && mvnw.cmd clean package'
                     }
                 }
             }
             post {
                 always {
                     // Archive JUnit test results
-                    junit 'target/surefire-reports/*.xml'
+                    junit 'backend/product-service/target/surefire-reports/*.xml'
                 }
             }
         }
@@ -37,7 +36,7 @@ pipeline {
         stage('Archive Artifact') {
             steps {
                 // Archive the compiled Spring Boot jar file
-                archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+                archiveArtifacts artifacts: 'backend/product-service/target/*.jar', fingerprint: true
             }
         }
 
@@ -47,9 +46,9 @@ pipeline {
                     // Build the docker image using the multi-stage Dockerfile
                     // Tag it with the Jenkins build number and 'latest'
                     if (isUnix()) {
-                        sh 'docker build -t ecom-springboot-app:${BUILD_NUMBER} -t ecom-springboot-app:latest .'
+                        sh 'cd backend/product-service && docker build -t ecom-springboot-app:${BUILD_NUMBER} -t ecom-springboot-app:latest .'
                     } else {
-                        bat 'docker build -t ecom-springboot-app:%BUILD_NUMBER% -t ecom-springboot-app:latest .'
+                        bat 'cd backend\\product-service && docker build -t ecom-springboot-app:%BUILD_NUMBER% -t ecom-springboot-app:latest .'
                     }
                 }
             }
