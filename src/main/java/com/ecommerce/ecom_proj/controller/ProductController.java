@@ -1,7 +1,7 @@
-package com.telusko.ecom_proj.controller;
+package com.ecommerce.ecom_proj.controller;
 
-import com.telusko.ecom_proj.model.Product;
-import com.telusko.ecom_proj.service.ProductService;
+import com.ecommerce.ecom_proj.model.Product;
+import com.ecommerce.ecom_proj.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -54,7 +54,7 @@ public class ProductController {
     public ResponseEntity<byte[]> getImageByProductId(@PathVariable int productId){
 
         Product product = service.getProductById(productId);
-        byte[] imageFile = product.getImageDate();
+        byte[] imageFile = product.getImageData();
 
         return ResponseEntity.ok()
                 .contentType(MediaType.valueOf(product.getImageType()))

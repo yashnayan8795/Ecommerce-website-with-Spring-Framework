@@ -8,7 +8,7 @@
 		<version>3.3.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.telusko</groupId>
+	<groupId>com.ecommerce</groupId>
 	<artifactId>ecom-proj</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>ecom-proj</name>
