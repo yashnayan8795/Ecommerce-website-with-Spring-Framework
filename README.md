@@ -1,8 +1,8 @@
 # E-Commerce Microservice Architecture
 
-This repository contains a full-stack e-commerce application built to demonstrate an microservice architecture. The goal of this project is to provide a practical, working example of how to decompose a monolithic Spring Boot application into distinct services, orchestrated with Docker, and connected to a modern React frontend. 
+This is a full-stack e-commerce web application where users can browse products, view product details, and search through a catalogue. The backend is built with Spring Boot and organized into independent services — a product service for handling all product-related data, an API gateway that acts as the single entry point for the frontend, and a discovery server that keeps track of all running services. The frontend is built with React and communicates with the backend entirely through the gateway.
 
-It is designed to be approachable for developers looking to bridge the gap between basic tutorials and complex, production-grade enterprise systems.
+The entire application is containerized using Docker and can be brought up locally with a single command. A Jenkins pipeline is also included for automating the build, test, and containerization process.
 
 ## Table of Contents
 - [Architecture Overview](#architecture-overview)
@@ -141,3 +141,4 @@ The pipeline defines the following stages:
 
 * **Unit Tests**: Backend tests can be executed by running `./mvnw test` within the respective service directories.
 * **API Testing**: A Postman collection (`Ecom-Proj.postman_collection.json`) is included in the root directory. You can import this into Postman to manually test and verify all available endpoints.
+
